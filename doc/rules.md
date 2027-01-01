@@ -56,12 +56,6 @@ File routing utama (`routes/web.php`) dan layout utama hanya diubah oleh Orang 3
 8. Yang me-merge Pull Request adalah anggota lain, bukan pembuatnya, sekalian memeriksa isinya.
 9. Setelah Pull Request digabung, anggota lain `git pull` sebelum melanjutkan pekerjaan.
 
-## Aturan Data dan Sumber
-
-1. Skor framework berasal dari Arnomo dkk. (2026), Tabel 2 halaman A.136. Skor ini bukan nilai MB/MD dari jurnal.
-2. Nilai MB dan MD adalah hasil konversi usulan kelompok: MB = skor / 10, MD = (10 - skor) / 10, CF pakar = MB - MD. Konversi ini masih menunggu persetujuan dosen, jadi jangan ditulis di laporan seolah-olah berasal langsung dari jurnal.
-3. Bobot kriteria dari Tabel 1 halaman A.135 tidak dikalikan dengan skor. Tingkat kepentingan kriteria diwakili jawaban pengguna (CF user), supaya tidak terhitung dua kali.
-4. Setiap nilai yang dipakai dicatat sumbernya: penulis, tahun, judul, nama jurnal, serta nomor tabel atau halaman.
 
 ## Aturan Komunikasi
 

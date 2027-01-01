@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             FrameworkSeeder::class,
             CriterionSeeder::class,
             ExpertValueSeeder::class,
+            CfUserOptionSeeder::class,
         ]);
     }
 }

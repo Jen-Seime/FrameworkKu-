@@ -39,27 +39,6 @@ class ExpertValueResource extends Resource
                     ->required()
                     ->searchable()
                     ->preload(),
-                TextInput::make('score')
-                    ->label('Skor')
-                    ->numeric()
-                    ->required()
-                    ->minValue(0)
-                    ->maxValue(10)
-                    ->step(0.1),
-                TextInput::make('mb')
-                    ->label('MB')
-                    ->numeric()
-                    ->required()
-                    ->minValue(0)
-                    ->maxValue(1)
-                    ->step(0.01),
-                TextInput::make('md')
-                    ->label('MD')
-                    ->numeric()
-                    ->required()
-                    ->minValue(0)
-                    ->maxValue(1)
-                    ->step(0.01),
                 TextInput::make('cf_pakar')
                     ->label('CF Pakar')
                     ->numeric()
@@ -84,13 +63,6 @@ class ExpertValueResource extends Resource
                 TextColumn::make('criterion.name')
                     ->label('Kriteria')
                     ->searchable(),
-                TextColumn::make('score')
-                    ->label('Skor')
-                    ->sortable(),
-                TextColumn::make('mb')
-                    ->label('MB'),
-                TextColumn::make('md')
-                    ->label('MD'),
                 TextColumn::make('cf_pakar')
                     ->label('CF Pakar')
                     ->sortable(),

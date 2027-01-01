@@ -15,6 +15,7 @@ class ExpertValueSeeder extends Seeder
      * Skor berasal dari Arnomo dkk. (2026), Tabel 2 halaman A.136.
      * Konversi skor menjadi MB dan MD adalah usulan kelompok:
      * MB = skor / 10, MD = (10 - skor) / 10, CF pakar = MB - MD.
+     * Hanya CF pakar yang disimpan ke basis data.
      */
     public function run(): void
     {
@@ -45,9 +46,6 @@ class ExpertValueSeeder extends Seeder
                         'criterion_id' => $criteria[$code]->id,
                     ],
                     [
-                        'score' => $score,
-                        'mb' => $mb,
-                        'md' => $md,
                         'cf_pakar' => round($mb - $md, 2),
                     ],
                 );

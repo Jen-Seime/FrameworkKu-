@@ -3,7 +3,7 @@
 Aplikasi berbasis Laravel 13 yang menggunakan metode **Certainty Factor** untuk merekomendasikan framework web terbaik (Spring Boot, ASP.NET Core, Django, Laravel, NestJS) berdasarkan 8 kriteria penilaian. Aplikasi dilengkapi panel admin Filament untuk mengelola data.
 
 - **Stack:** Laravel 13, Livewire v3, Filament v4, Pest
-- **PHP:** 8.3+ (disarankan PHP 8.5)
+- **PHP:** 8.4.1+ (disarankan PHP 8.5)
 - **Database:** MySQL 8+
 
 ---
@@ -12,7 +12,7 @@ Aplikasi berbasis Laravel 13 yang menggunakan metode **Certainty Factor** untuk 
 
 Pastikan sudah terpasang di komputer:
 
-- PHP 8.3 ke atas beserta ekstensi `pdo_mysql` dan `mysqli`
+- PHP 8.4.1 ke atas beserta ekstensi `pdo_mysql`, `mysqli`, dan `zip`
 - Composer 2
 - MySQL 8+ (misal XAMPP/Laragon/MariaDB server)
 - Node.js 20+ dan npm
@@ -92,7 +92,7 @@ php artisan migrate --seed
 Buat akun untuk login ke panel admin:
 
 ```bash
-php artisan make:filament-user --name="Admin" --email="[EMAIL_314d7d17]" --password="password" --no-interaction
+php artisan make:filament-user --name="Admin" --email="admin@example.com" --password="password" --no-interaction
 ```
 
 > Password minimal 8 karakter, dan email harus unik (belum terdaftar). Ganti `name`, `email`, dan `password` sesuai kebutuhan.
@@ -169,7 +169,7 @@ cp .env.example .env
 # sesuaikan DB_CONNECTION=mysql dan kredensial di .env
 php artisan key:generate
 php artisan migrate --seed
-php artisan make:filament-user --name="Admin" --email="[EMAIL_314d7d17]" --password="password" --no-interaction
+php artisan make:filament-user --name="Admin" --email="admin@example.com" --password="password" --no-interaction
 npm install
 npm run build
 php artisan serve
@@ -179,16 +179,28 @@ php artisan serve
 
 ## Struktur Singkat
 
-- `routes/web.php` — routing aplikasi
-- `app/Models/` — model Eloquent
+- `routes/web.php` — routing aplikasi (`home`, `recommendation`, `about`)
+- `app/Livewire/` — komponen Livewire halaman publik (`Home`, `RecommendationForm`, `About`)
+- `resources/views/components/layouts/public.blade.php` — layout utama publik
+- `app/Models/` — model Eloquent (`Framework`, `Criterion`, `ExpertValue`)
+- `app/Filament/Resources/` — resource admin panel Filament
+- `app/Services/CertaintyFactorService.php` — tempat logika Certainty Factor (tahap berikutnya)
 - `app/Providers/Filament/AdminPanelProvider.php` — konfigurasi panel admin
 - `database/migrations/` — migrasi tabel
-- `database/seeders/` — data awal framework dan kriteria
+- `database/seeders/` — data awal framework, kriteria, dan nilai pakar
 - `resources/views/` — tampilan Blade/Livewire
 - `doc/` — dokumentasi rancangan basis data dan pembagian tugas
 
 ---
 
-## Kontribusi
+## Aturan Kolaborasi Git Kelompok 3 Orang
 
-Lihat `doc/rules.md` untuk pembagian area kerja dan alur kolaborasi tim.
+- Branch `main` tidak di-push langsung. Semua pekerjaan dilakukan di branch masing-masing lalu digabung melalui Pull Request.
+- Frontend/tampilan dikerjakan di branch `feature/frontend-ui`.
+- Logika Certainty Factor dikerjakan di branch `feature/cf-logic`.
+- Database dan dokumentasi dikerjakan di branch `feature/database-docs`.
+- File routing (`routes/web.php`) dan layout utama hanya diubah oleh satu orang, yaitu pengelola integrasi (Orang 3).
+- Sebelum mulai bekerja, `git pull` dari `main`. Sebelum membuat Pull Request, tarik `main` terbaru ke branch sendiri dan selesaikan konflik di branch tersebut.
+- File `.env` tidak ikut di-commit; yang di-commit hanya `.env.example`.
+
+Pembagian tugas lengkap ada di `doc/rules.md`.

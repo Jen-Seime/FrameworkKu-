@@ -1,10 +1,10 @@
-# Sistem Pakar Rekomendasi Pemilihan Framework Web
+# Sistem Pakar Rekomendasi Pemilihan Framework Web Frontend UI 
 
 Aplikasi berbasis Laravel 13 yang menggunakan metode **Certainty Factor** untuk merekomendasikan framework web terbaik (Spring Boot, ASP.NET Core, Django, Laravel, NestJS) berdasarkan 8 kriteria penilaian. Aplikasi dilengkapi panel admin Filament untuk mengelola data.
 
 - **Stack:** Laravel 13, Livewire v3, Filament v4, Pest
-- **PHP:** 8.4.1+ (disarankan PHP 8.5)
-- **Database:** MySQL 8+
+- **PHP:** 8.4.1 atau di atasnya
+- **Database:** MySQL 8 atau lebih tinggi
 
 ---
 

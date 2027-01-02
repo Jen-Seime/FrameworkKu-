@@ -54,7 +54,7 @@
                         <h3 class="text-lg font-semibold">{{ $loop->iteration }}. {{ $step['title'] }}</h3>
                         <p class="mt-1 max-w-prose leading-relaxed text-slate-600">{{ $step['body'] }}</p>
                     </div>
-                    <div class="rounded-lg bg-blue-50 p-4 tabular-nums">
+                    <div class="rounded-lg bg-blue-50 p-4">
                         <p class="font-semibold text-blue-900">{{ $step['formula'] }}</p>
                         @foreach ($step['examples'] as $example)
                             <p class="mt-1 text-slate-700">{{ $example }}</p>

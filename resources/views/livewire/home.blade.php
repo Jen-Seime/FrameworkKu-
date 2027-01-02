@@ -1,18 +1,9 @@
 <div class="flex flex-col gap-16 sm:gap-20">
     <section class="grid gap-6 rounded-2xl bg-blue-800 p-5 text-white sm:p-7 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-12">
         <div>
-            <div class="flex items-center gap-4">
-                <img
-                    src="{{ asset('images/logo-mark.webp') }}"
-                    alt="Logo FrameworkKu"
-                    width="192"
-                    height="192"
-                    class="size-14 shrink-0 rounded-xl bg-white p-1 sm:size-16"
-                >
-                <h1 class="text-xl font-semibold leading-tight tracking-tight text-balance sm:text-2xl lg:text-3xl">
-                    Sistem Pakar Pemilihan Framework Web
-                </h1>
-            </div>
+            <h1 class="text-xl font-semibold leading-tight tracking-tight text-balance sm:text-2xl lg:text-3xl">
+                Sistem Pakar Pemilihan Framework Web
+            </h1>
             <p class="mt-4 max-w-prose text-sm leading-relaxed text-blue-100">
                 Beri tahu kami apa yang penting untuk proyek Anda. Sistem membandingkan jawaban Anda dengan
                 penilaian pakar menggunakan metode Certainty Factor, lalu mengurutkan framework dari yang paling cocok.
@@ -55,15 +46,7 @@
                 <li wire:key="framework-{{ $framework->id }}" class="grid gap-x-8 gap-y-4 py-5 sm:grid-cols-[17rem_1fr]">
                     <div class="flex items-center gap-5 self-start">
                         <div class="size-14 shrink-0">
-                            @isset($logos[$framework->name])
-                                <img
-                                    src="{{ asset('images/frameworks/'.$logos[$framework->name]) }}"
-                                    alt=""
-                                    width="56"
-                                    height="56"
-                                    class="size-full object-contain"
-                                >
-                            @endisset
+                            <x-framework-logo :name="$framework->name" class="size-full" />
                         </div>
                         <div>
                             <h3 class="text-lg font-semibold">{{ $framework->name }}</h3>
@@ -100,7 +83,7 @@
                                                                 <li>
                                                                     <div class="flex justify-between gap-4 text-slate-700">
                                                                         <span>{{ $value->criterion->name }}</span>
-                                                                        <span class="font-medium tabular-nums">{{ number_format((float) $value->cf_pakar, 2, ',', '.') }}</span>
+                                                                        <span class="font-medium">{{ number_format((float) $value->cf_pakar, 2, ',', '.') }}</span>
                                                                     </div>
                                                                     <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
                                                                         <div class="h-full rounded-full {{ $group['bar'] }}" style="width: {{ (float) $value->cf_pakar * 100 }}%"></div>

@@ -33,19 +33,6 @@ class Home extends Component
     ];
 
     /**
-     * File logo di public/images/frameworks, berdasarkan nama framework.
-     *
-     * @var array<string, string>
-     */
-    private const FRAMEWORK_LOGOS = [
-        'Spring Boot' => 'spring-boot.svg',
-        'ASP.NET Core' => 'aspnet-core.svg',
-        'Django' => 'django.svg',
-        'Laravel' => 'laravel.svg',
-        'NestJS' => 'nestjs.svg',
-    ];
-
-    /**
      * Contoh pengguna tiap framework beserta sumbernya, berdasarkan nama framework.
      *
      * @var array<string, list<array{name: string, usage: string, source: string}>>
@@ -88,7 +75,6 @@ class Home extends Component
             'criteria' => Criterion::query()->orderBy('sort_order')->get(),
             'options' => CfUserOption::query()->orderBy('sort_order')->get(),
             'explanations' => self::CRITERION_EXPLANATIONS,
-            'logos' => self::FRAMEWORK_LOGOS,
         ]);
     }
 

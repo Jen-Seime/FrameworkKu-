@@ -6,6 +6,7 @@
     <title>{{ $title ?? 'Sistem Pakar Pemilihan Framework Web' }} — FrameworkKu</title>
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>

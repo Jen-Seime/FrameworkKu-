@@ -6,21 +6,17 @@
         </p>
     @elseif ($isSubmitted)
         <div wire:key="submitted">
-            <h1 x-init="$el.focus()" tabindex="-1" class="text-3xl font-semibold tracking-tight outline-none sm:text-4xl">
-                Jawaban Anda sudah lengkap
-            </h1>
-            <p class="mt-4 max-w-prose leading-relaxed text-slate-600">
-                Perhitungan ranking framework belum tersedia di versi ini. Berikut jawaban yang akan dipakai untuk menghitungnya.
-            </p>
-
-            <dl class="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-                @foreach ($this->criteria as $criterion)
-                    <div wire:key="answer-{{ $criterion->id }}" class="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
-                        <dt>{{ $criterion->name }}</dt>
-                        <dd class="font-semibold">{{ $this->options->find($answers[$criterion->id] ?? null)?->label }}</dd>
-                    </div>
-                @endforeach
-            </dl>
+            @if ($this->ranking?->isNotEmpty())
+                @include('livewire.partials.recommendation-result')
+            @else
+                <h1 x-init="$el.focus()" tabindex="-1" class="text-3xl font-semibold tracking-tight outline-none sm:text-4xl">
+                    Jawaban Anda sudah lengkap
+                </h1>
+                <p class="mt-4 mb-8 max-w-prose leading-relaxed text-slate-600">
+                    Perhitungan ranking framework belum tersedia di versi ini. Berikut jawaban yang akan dipakai untuk menghitungnya.
+                </p>
+                @include('livewire.partials.answer-summary')
+            @endif
 
             <div class="mt-8 flex flex-wrap gap-3">
                 <button

@@ -1,4 +1,6 @@
 <div>
+    <x-branded-loader message="Memproses jawaban" wire:loading.delay.flex wire:target="submit, editAnswers, resetAnswers" />
+
     @if ($this->criteria->isEmpty() || $this->options->isEmpty())
         <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Pertanyaan belum tersedia</h1>
         <p class="mt-4 max-w-prose leading-relaxed text-slate-600">

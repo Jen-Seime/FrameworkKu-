@@ -82,6 +82,30 @@
         </div>
     </footer>
 
+    {{-- Tampil hanya jika halaman berikutnya belum terbuka setelah 200 ms. --}}
+    <x-branded-loader
+        message="Memuat halaman"
+        x-data="{
+            isVisible: false,
+            timers: [],
+            show() {
+                this.hide()
+                this.timers = [
+                    setTimeout(() => this.isVisible = true, 200),
+                    setTimeout(() => this.hide(), 15000),
+                ]
+            },
+            hide() {
+                this.timers.forEach(clearTimeout)
+                this.isVisible = false
+            },
+        }"
+        x-bind:data-visible="isVisible"
+        x-on:beforeunload.window="show()"
+        x-on:pageshow.window="hide()"
+        x-on:keydown.escape.window="hide()"
+    />
+
     @livewireScripts
 </body>
 </html>

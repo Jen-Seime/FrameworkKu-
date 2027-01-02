@@ -46,3 +46,31 @@
         transform: translateX(100%);
     }
 }
+
+/* Cincin pemuat dengan warna logo FrameworkKu: biru, toska, jingga, dan ungu. */
+.branded-loader-ring {
+    background: conic-gradient(from 90deg, transparent 10%, #1d4ed8, #12b5d4, #f0a532, #6366f1);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .branded-loader {
+        animation: branded-loader-appear 200ms ease-out;
+    }
+
+    .branded-loader-ring {
+        animation: branded-loader-spin 1.1s linear infinite;
+    }
+}
+
+@keyframes branded-loader-appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes branded-loader-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}

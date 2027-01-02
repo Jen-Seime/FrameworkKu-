@@ -90,7 +90,7 @@
 
     <a
         href="{{ route('recommendation') }}"
-        class="inline-flex min-h-12 items-center self-start rounded-lg bg-blue-700 px-5 font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        class="btn-shimmer inline-flex min-h-12 items-center self-start rounded-lg bg-blue-700 px-5 font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
     >
         Mulai isi pertanyaan
     </a>

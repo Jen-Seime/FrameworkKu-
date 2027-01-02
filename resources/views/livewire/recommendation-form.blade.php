@@ -22,14 +22,14 @@
                 <button
                     type="button"
                     wire:click="editAnswers"
-                    class="inline-flex min-h-12 cursor-pointer items-center rounded-lg bg-blue-700 px-5 font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    class="btn-shimmer inline-flex min-h-12 cursor-pointer items-center rounded-lg bg-blue-700 px-5 font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 >
                     Ubah jawaban
                 </button>
                 <button
                     type="button"
                     wire:click="resetAnswers"
-                    class="inline-flex min-h-12 cursor-pointer items-center rounded-lg px-5 font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    class="btn-shimmer inline-flex min-h-12 cursor-pointer items-center rounded-lg px-5 font-semibold text-slate-700 transition-colors hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 [--shimmer-color:var(--color-blue-200)]"
                 >
                     Ulangi dari awal
                 </button>
@@ -121,7 +121,7 @@
                             type="button"
                             wire:click="resetAnswers"
                             x-bind:disabled="answeredCount === 0"
-                            class="inline-flex min-h-12 cursor-pointer items-center rounded-lg px-4 font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:text-slate-400 disabled:hover:bg-transparent"
+                            class="btn-shimmer inline-flex min-h-12 cursor-pointer items-center rounded-lg px-4 font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:text-slate-400 disabled:hover:bg-transparent [--shimmer-color:var(--color-blue-200)]"
                         >
                             Ulangi
                         </button>
@@ -129,7 +129,7 @@
                             type="submit"
                             wire:loading.attr="disabled"
                             wire:target="submit"
-                            class="inline-flex min-h-12 cursor-pointer items-center rounded-lg bg-blue-700 px-5 font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-wait disabled:opacity-70"
+                            class="btn-shimmer inline-flex min-h-12 cursor-pointer items-center rounded-lg bg-blue-700 px-5 font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-wait disabled:opacity-70"
                         >
                             Lihat hasil
                         </button>

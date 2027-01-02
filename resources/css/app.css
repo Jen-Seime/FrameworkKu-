@@ -20,3 +20,29 @@
         transform: scaleY(0);
     }
 }
+
+/* Kilau yang melintas di belakang teks tombol. Ganti warnanya lewat --shimmer-color. */
+.btn-shimmer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn-shimmer:not(:disabled)::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(110deg, transparent 30%, var(--shimmer-color, rgb(255 255 255 / 0.4)) 50%, transparent 70%);
+        transform: translateX(-100%);
+        animation: btn-shimmer 3.5s ease-in-out infinite;
+    }
+}
+
+@keyframes btn-shimmer {
+    40%,
+    100% {
+        transform: translateX(100%);
+    }
+}

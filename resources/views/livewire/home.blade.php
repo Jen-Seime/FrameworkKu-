@@ -10,7 +10,7 @@
             </p>
             <a
                 href="{{ route('recommendation') }}"
-                class="mt-5 inline-flex min-h-11 items-center rounded-lg bg-white px-4 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class="btn-shimmer mt-5 inline-flex min-h-11 items-center rounded-lg bg-white px-4 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [--shimmer-color:var(--color-blue-200)]"
             >
                 Mulai isi pertanyaan
             </a>

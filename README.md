@@ -14,7 +14,7 @@ Pastikan sudah terpasang di komputer:
 
 - PHP 8.4.1 ke atas beserta ekstensi `pdo_mysql`, `mysqli`, dan `zip`
 - Composer 2
-- MySQL 8+ (misal XAMPP/Laragon/MariaDB server)
+- MySQL 8+ (Laragon server)
 - Node.js 20+ dan npm
 - Git
 
